@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>РАЗЛОМ — визуальная новелла</title>
+<meta property="og:title" content="РАЗЛОМ — визуальная новелла">
+<meta property="og:image" content="img/hero.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#140e08;--card:#21170e;--line:#784c21;--ochre:#d4943e;--gold:#f0c06e;--text:#fff6e5;--mute:#c2b19b}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:18px/1.65 "Balsamiq Sans",system-ui,sans-serif;overflow-x:hidden}
+header{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:24px;overflow:hidden}
+.bg{position:absolute;inset:0;background:url(img/hero.jpg) center/cover;animation:zoom 24s ease-in-out infinite alternate}
+header:after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,var(--bg))}
+header>*:not(.bg,i){position:relative;z-index:2;animation:up 1s both}
+h1{font-size:clamp(56px,13vw,160px);letter-spacing:.12em;line-height:1;color:var(--gold);text-shadow:0 4px 30px #000}
+h2{color:var(--gold);font-size:34px;text-align:center;margin-bottom:28px}
+i{position:absolute;bottom:-8px;width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--ochre);z-index:1;animation:fly linear infinite}
+.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:20px 0}
+.btn{font:700 19px "Balsamiq Sans",sans-serif;padding:14px 34px;border-radius:99px;border:2px solid var(--ochre);background:#21170ecc;color:var(--text);cursor:pointer;text-decoration:none;transition:.25s}
+.btn.main{background:linear-gradient(135deg,var(--gold),var(--ochre));color:#2a1a09}
+.btn:hover,.btn:focus-visible{transform:translateY(-4px);box-shadow:0 8px 28px #d4943e88}
+section{max-width:1100px;margin:0 auto;padding:80px 20px}
+.lead{max-width:720px;margin:auto;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;transition:.3s}
+.card:hover{border-color:var(--gold);transform:translateY(-6px)}
+.card b{color:var(--gold);font-size:21px;display:block}
+.shot{padding:0;overflow:hidden;cursor:zoom-in;color:inherit;font:inherit}
+.shot img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:.5s}.shot:hover img{transform:scale(1.08)}
+.count{font-size:28px;color:var(--gold);font-variant-numeric:tabular-nums}
+dialog{margin:auto;max-width:min(1000px,94vw);background:var(--card);color:var(--text);border:2px solid var(--ochre);border-radius:24px;padding:24px;text-align:center}
+dialog[open]{animation:pop .3s}dialog::backdrop{background:#0b0704dd;backdrop-filter:blur(5px)}
+dialog img{max-width:100%;max-height:70vh;border-radius:14px}
+.js .r{opacity:0;transform:translateY(40px);transition:.8s}.js .r.on{opacity:1;transform:none}
+footer{text-align:center;color:var(--mute);padding:40px 20px;border-top:1px solid var(--line)}
+@keyframes zoom{to{transform:scale(1.12)}}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+@keyframes fly{to{transform:translate(60px,-100vh);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header>
+<div class="bg"></div>
+<h1>РАЗЛОМ</h1>
+<p>Визуальная новелла. Глава первая</p>
+<div class="count" id="count"></div>
+<div class="row"><button class="btn main" data-open="dl">Скачать игру</button><a class="btn" href="#story">О сюжете</a></div>
+</header>
+<section id="story" class="r"><h2>Обычный день</h2>
+<p class="lead">Конец учебного года. Два друга, Юко и Акито, заходят в бар недалеко от кампуса, чтобы отметить его за разговорами обо всём на свете. Это был самый заурядный день из бесконечной череды таких же. Был.</p></section>
+<section class="r"><h2>Кадры из игры</h2><div class="grid">
+<button class="card shot"><img src="img/bar.jpg" alt="Друзья в баре" loading="lazy"></button>
+<button class="card shot"><img src="img/girls.jpg" alt="Знакомство" loading="lazy"></button>
+<button class="card shot"><img src="img/portal.jpg" alt="Портал в пещере" loading="lazy"></button>
+<button class="card shot"><img src="img/katana.jpg" alt="Катана в ящике" loading="lazy"></button>
+</div></section>
+<section class="r"><h2>Что внутри</h2><div class="grid">
+<div class="card"><b>Выбор на время</b>Иногда на решение есть всего пять секунд.</div>
+<div class="card"><b>Живая атмосфера</b>Эмбиент, звуки портала и ударов.</div>
+<div class="card"><b>Под себя</b>Настройка диалогового окна и текста. Интерфейс на русском и английском.</div>
+</div></section>
+<footer>РАЗЛОМ · Релиз 1 января 2027</footer>
+<dialog id="view"><img alt=""><div class="row"><button class="btn" data-close>Закрыть</button></div></dialog>
+<dialog id="dl"><h2>Скачать РАЗЛОМ</h2>
+<p>На странице релиза выберите файл: <b>mac</b> для macOS или <b>pc</b> для Windows и Linux. Распакуйте архив и запустите игру.</p>
+<p>Если macOS не открывает игру: Системные настройки → Конфиденциальность и безопасность → «Всё равно открыть».</p>
+<div class="row"><a class="btn main" id="rel" href="#">Перейти к загрузке</a><button class="btn" data-close>Закрыть</button></div></dialog>
+<script>
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
+document.documentElement.classList.add('js');
+const user=location.hostname.split('.')[0],repo=location.pathname.split('/')[1]||location.hostname;
+$('#rel').href=location.hostname.endsWith('github.io')?`https://github.com/${user}/${repo}/releases/latest`:'https://github.com';
+all('[data-open]').forEach(b=>b.onclick=()=>$('#'+b.dataset.open).showModal());
+all('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+all('dialog').forEach(d=>d.onclick=e=>{if(e.target===d)d.close()});
+all('.shot').forEach(b=>b.onclick=()=>{const i=b.firstChild,v=$('#view img');v.src=i.src;v.alt=i.alt;$('#view').showModal()});
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.1});
+all('.r').forEach(s=>io.observe(s));
+for(let n=0;n<28;n++){const e=document.createElement('i');e.style.cssText=`left:${Math.random()*100}%;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*12}s`;$('header').append(e)}
+function tick(){let s=Math.floor((new Date(2027,0,1)-new Date())/1000);
+$('#count').textContent=s>0?`До релиза: ${Math.floor(s/86400)} д ${Math.floor(s/3600)%24} ч ${Math.floor(s/60)%60} мин ${s%60} с`:'Игра уже вышла'}
+tick();setInterval(tick,1000);
+</script></body></html>
